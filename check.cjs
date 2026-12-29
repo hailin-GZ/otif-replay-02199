@@ -1,0 +1,16 @@
+const {lots,report}=require('./supply.js'),assert=require('node:assert/strict');
+const r=(d,w='*',k='*')=>report('2026-05-'+d,w,k);
+const metrics=x=>[x.hit,x.base,x.overdue,x.extra];
+assert.deepEqual(metrics(r('07')),[1,3,1,0]);
+assert.deepEqual(metrics(r('08')),[1,3,0,0]);
+assert.deepEqual(metrics(r('09')),[2,4,0,1]);
+assert.deepEqual(metrics(r('10')),[2,5,5,1]);
+assert.equal(r('04').otif,null);
+assert.equal(r('07','North').otif,.5);
+assert.equal(r('07','South','P').otif,0);
+assert.equal(r('07','South','Q').otif,null);
+assert.equal(r('07').rows.find(i=>i.id==='A1').got,8);
+assert.equal(r('07').rows.find(i=>i.id==='B1').pass,false);
+assert.throws(()=>report('2026-05-10','*','*',lots.concat([['s2','A1','2026-05-07',10]])));
+for (const d of ['07','08','09','10']) console.log(d,metrics(r(d)));
+console.log('11 checks passed');

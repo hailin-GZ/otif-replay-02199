@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>双仓晨会 · 390 与 1280 宽度测试</title>
+<style>
+  body {margin:0;background:#d6ddd9;overflow:hidden}
+  main {position:absolute;left:0;top:0;width:1206px;height:700px;transform-origin:0 0}
+  iframe {border:0;position:absolute;top:0;left:0}
+  #desktop {left:406px;transform-origin:0 0;transform:scale(.625)}
+</style>
+<main>
+  <iframe title="手机布局" src="index.html" width="390" height="700"></iframe>
+  <iframe title="桌面布局" id="desktop" src="index.html" width="1280" height="1120"></iframe>
+</main>
+<script>
+  const fit = () => {
+    const scale = Math.min(1, innerWidth / 1206, innerHeight / 700);
+    document.querySelector('main').style.transform = 'scale(' + scale + ')';
+  };
+  addEventListener('resize', fit);
+  fit();
+</script>
+</html>

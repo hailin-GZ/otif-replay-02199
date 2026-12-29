@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>到货复盘 · 双仓晨会</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f8;color:#162d45;font:15px/1.6 system-ui,"Microsoft Yahei",sans-serif;--line:#d4dce6;--ink:#162d45;--blue:#164ea3;--green:#087649;--red:#a63216}header{background:#132a46;color:white;display:flex;align-items:center;justify-content:space-between;padding:13px max(4vw,calc((100% - 1100px)/2));font-weight:650;letter-spacing:1px}header span{border-left:4px solid #8bb8fa;padding-left:10px}small,summary{font-size:13px;font-weight:400}main{width:92%;max-width:1100px;margin:30px auto}h1,h2,p{margin:0}h1{font-size:clamp(27px,3vw,38px)}h2{font-size:17px}p,summary{color:#50667c}.bar, .row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.filters{display:flex;align-items:end;gap:10px;flex-wrap:wrap}label{min-width:90px;flex:1;color:#486078;font-size:13px}select,button{background:#fff;border:1px solid var(--line);border-radius:5px;font:inherit;color:inherit;min-height:40px;padding:7px 12px;cursor:pointer}select{display:block;width:100%;margin-top:3px}button:hover{outline:2px solid var(--blue)}button:focus-visible,select:focus-visible{outline:3px solid #997300;outline-offset:3px}
+#kpis,.panes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:21px 0 14px}article{border:1px solid var(--line);background:white;border-radius:8px;padding:18px 21px}article strong{display:block;font-size:clamp(26px,4vw,40px);font-weight:630;line-height:1.4;font-variant-numeric:tabular-nums}#kpis article:first-child{color:white;background:var(--blue);border-color:var(--blue)}#kpis article:first-child p{color:#ebf3ff}.panes{grid-template-columns:1.18fr 1fr;margin:0 0 14px}.panes article{min-width:0}#heat{display:grid;grid-template-columns:42px 1fr 1fr;gap:8px;align-items:center;text-align:center;margin-top:16px}#heat button{padding:8px 4px;white-space:normal;font-weight:650;border:1px solid transparent;line-height:1.55}#heat button small{display:block}#heat button:disabled{cursor:default}.ok{color:var(--green);background:#dcf5e9}.missing{color:var(--red);background:repeating-linear-gradient(135deg,#ffe9e1,#ffe9e1 8px,#ffdccc 8px,#ffdccc 10px)}.late{color:#755100;background:#fff2c9}.neutral{color:#536679;background:#eff2f6}#heat .chosen{border-color:#182e45;box-shadow:0 0 0 1px #182e45}
+#timeline{width:100%;display:block;margin-top:13px;max-height:205px}.note{margin:10px 0;font-size:13px}table{width:100%;border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums}th,td{font-size:14px;padding:10px 7px;border-top:1px solid #e4e9ef;text-align:left}th{font-weight:500;color:#4e6279}td button{font-size:14px;color:var(--blue);padding:0 5px;min-height:32px}td span{display:inline-block;padding:1px 7px;border-radius:4px}button:disabled:hover{outline:none}dialog{position:fixed;margin:0 0 0 auto;max-height:100%;height:100dvh;width:min(414px,100%);max-width:100%;padding:24px;border:0;color:var(--ink)}dialog::backdrop{background:#122b4366}dialog h2{font-size:21px}dialog section{margin-top:25px}details{margin:15px 0}summary{cursor:pointer}
+@media(max-width:800px){main{margin:17px auto}.filters{width:100%;gap:6px}select,button{padding:7px 9px}label{min-width:70px}#kpis{gap:6px;grid-template-columns:repeat(2,1fr);margin:14px 0 9px}#kpis article:first-child{grid-column:1/-1}article{padding:13px}.panes{grid-template-columns:1fr;gap:9px}#kpis p{font-size:13px}td,th{padding:8px 2px;font-size:12px}td span{padding:2px 3px}header{padding:11px 5vw}header small{font-size:11px}#rows th:nth-child(3),#rows td:nth-child(3){display:none}}
+#blocked{margin:20px 0;padding:16px;background:#fff1e9;border:1px solid #efb698;border-radius:8px;color:#773016}
+#blocked p{color:inherit;margin:6px 0 12px}
+details p{max-width:76ch;margin:10px 0}
+#simulate{color:#653413}
+[hidden]{display:none!important}
+</style>
+<header><span>双仓晨会</span><small>收货分析 &nbsp; / &nbsp; 2026 年 5 月 · 模拟数据</small></header>
+<main><div class="bar"><div><h1>到货复盘</h1><p>货补齐了，为什么准时率没变？</p></div>
+<div class="filters"><label>截至日<select id="day"></select></label><label>仓库<select id="site"><option value="*">全部</option><option value="North">北仓</option><option value="South">南仓</option></select></label><label>品类<select id="sku"><option value="*">全部</option><option>P</option><option>Q</option></select></label><button id="clear">复位</button></div></div>
+<section id="blocked" role="alert" hidden>
+<h2>本次复盘已暂停</h2>
+<p id="reason"></p>
+<button id="restore">撤销冲突并恢复</button>
+</section>
+<div id="report">
+<div id="kpis" aria-live="polite"></div>
+<div class="panes"><article><h2>到期订单分布</h2><p class="note">点选仓库与品类，筛出对应订单。斜纹代表仍有缺口。</p><div id="heat"></div></article>
+<article><h2>准时交齐率与逾期缺口</h2><p class="note">上方蓝线为 OTIF 百分比，下方橙柱为仍缺件数。虚线为所选日。</p><svg id="timeline" viewBox="0 0 430 183" aria-label="逐日到货趋势" role="img"></svg><div id="explain" class="note"></div></article></div>
+<article id="rows"><div class="row"><h2>订单明细</h2><small id="count"></small></div><table><thead><tr><th>订单</th><th>仓 / 类</th><th>应到日</th><th>已收 / 应收</th><th>状态</th><th>批次</th></tr></thead><tbody></tbody></table></article>
+</div>
+<details><summary>指标计算与数据边界</summary><p>按同一仓储时区的自然日计算。分母为截至当天到期、净数量大于零的订单行，分子为其中在到期日结束前已收足的行。取消量在下单时已知。补货能消除缺件，不能改写到期日的结果。只统计截至当日已发生的收货，相同批次重复记录去重，冲突则报错。超收不能对冲其他行。没有到期行显示“—”。</p>
+<p>想检查数据错误会怎样影响早会？下方按钮将日期切到 5 月 7 日并模拟同批号 s2 出现另一条 10 件的收货记录。可随时复位，不会修改原文件。</p>
+<button id="simulate">演示批次冲突</button>
+</details></main>
+<dialog id="detail" aria-labelledby="title"><div class="row"><h2 id="title"></h2><button id="close">关闭</button></div><section id="ledger"></section></dialog>
+<script src="supply.js"></script><script src="dashboard.js"></script></html>
